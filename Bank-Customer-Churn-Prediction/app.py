@@ -4,7 +4,12 @@ import pandas as pd
 import joblib
 
 # Load trained model
-artifact = joblib.load("bank_churn_model.pkl")
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "bank_churn_model.pkl")
+
+artifact = joblib.load(MODEL_PATH)
 
 model = artifact["model"]
 scaler = artifact["scaler"]
@@ -30,11 +35,11 @@ with st.form("customer_form"):
         "Credit Score", 300, 900, 650
     )
 
-    geography = st.radio(
+    geography = st.selectbox(
         "Geography", ["France", "Germany", "Spain"]
     )
 
-    gender = st.radio(
+    gender = st.selectbox(
         "Gender", ["Female", "Male"]
     )
 
@@ -50,15 +55,15 @@ with st.form("customer_form"):
         "Account Balance", min_value=0.0, value=120000.0
     )
 
-    num_of_products = st.radio(
+    num_of_products = st.selectbox(
         "Number of Products", [1, 2, 3, 4]
     )
 
-    has_cr_card = st.radio(
+    has_cr_card = st.selectbox(
         "Has Credit Card?", ["Yes", "No"]
     )
 
-    is_active_member = st.radio(
+    is_active_member = st.selectbox(
         "Is Active Member?", ["Yes", "No"]
     )
 
@@ -102,7 +107,7 @@ if submit:
     else:
         st.success("Predicted Churn: No")
 
-    st.write("Churn Probability:", f"{probability:.2f}%")
+    st.metric("Churn Probability", f"{probability:.2f}%")
 
     if probability < 30:
         st.success("Risk Category: Low")
